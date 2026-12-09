@@ -18,12 +18,14 @@ const evidence = {
   'clinical-lab-predictor': 'Independent Random Forest baseline: ROC AUC 0.822 and accuracy 75.3% on 154 held-out records. Stratified 80/20 split and training-only preprocessing. This baseline is separate from the deployed model; research only.',
   'signal-ai': 'Five specialized agents and six sample transcripts documented in the repository. A human-reviewed quality benchmark has not been published.',
   'fifa-wc2026-predictor': 'Repository-reported Brier scores: 0.566 for the 2018 World Cup and 0.614 for 2022, with 64 matches per tournament. Lower is better. These saved reports have not been independently rerun for this portfolio.',
+  'synth-aug-bench': 'Paper results across 2,968 training runs: a ViT-B/16 from ImageNet weights gains +14.2 points of CIFAR-100 test accuracy with generated images at five real images per class, while in 9 of 10 from-scratch settings RandAugment still beats generated data. Submitted to the International Journal of Computer Vision (Dec 2026); not yet peer reviewed.',
 };
 const reportLinks = {
   'anomaly-detection': '/evidence/verification-notes.md',
   'clinical-lab-predictor': '/evidence/clinical-evaluation.json',
   'signal-ai': 'https://github.com/mayur212626/signal-ai/blob/c42789dfd0ed25f948dafc1185790af13cda9248/pipeline/agents.py',
   'fifa-wc2026-predictor': 'https://github.com/mayur212626/fifa-wc2026-predictor/blob/46df68dba0166ac4078666249a3f0ac8e1e6860a/reports/backtest_summary.csv',
+  'synth-aug-bench': 'https://github.com/mayur212626/fall-2026-group7',
 };
 
 export default function searchPages() {
@@ -58,7 +60,7 @@ export default function searchPages() {
         await writeFile(htmlPath, html);
         const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
         const person = schema['@graph'].find(item => item['@type'] === 'Person');
-        const featured = projects.slice(0, 4);
+        const featured = projects.slice(0, 5);
         for (const project of featured) {
           const story = projectStories[project.id] || fifaStory;
           const url = `${origin}/projects/${project.id}/`;

@@ -227,6 +227,14 @@ export const leadershipList = [
     badge: "Publication",
     link: "https://www.ijirmps.org/research-paper.php?id=230945",
   },
+  {
+    title: "When Do Diffusion-Generated Images Help Few-Shot Image Classifiers?",
+    description:
+      "A controlled benchmark of diffusion- and GAN-generated training data against standard augmentations for few-shot image classification. Submitted to the International Journal of Computer Vision; not yet peer reviewed.",
+    role: "IJCV · Submitted Dec 2026",
+    badge: "Preprint",
+    link: "https://github.com/mayur212626/fall-2026-group7",
+  },
 ];
 
 // Work Experience: from resume
@@ -353,8 +361,27 @@ export const projects = [
     "isFlagship": false
   },
   {
-    "id": "stock-lstm",
+    "id": "synth-aug-bench",
     "number": "05",
+    "badge": null,
+    "title": "SynthAug-Bench: When Do Diffusion-Generated Images Help Few-Shot Image Classifiers?",
+    "description": "Test whether images from Stable Diffusion, LoRA, img2img and a GAN help classifiers trained on only a few real photos per class, measured against six standard augmentations with the same training budget and paired seeds for every run.",
+    "techTags": [
+      "PyTorch",
+      "Stable Diffusion",
+      "LoRA",
+      "AWS"
+    ],
+    "links": {
+      "github": "https://github.com/mayur212626/fall-2026-group7",
+      "demo": null
+    },
+    "isFlagship": false,
+    "category": "Computer vision / Generative AI"
+  },
+  {
+    "id": "stock-lstm",
+    "number": "06",
     "badge": null,
     "title": "Multi-Modal Stock Price Prediction (LSTM)",
     "description": "A stock-forecasting project combining technical indicators and financial-news sentiment with LSTM modeling on AWS SageMaker.",
@@ -374,7 +401,7 @@ export const projects = [
 
   {
     "id": "ais-ship-prediction",
-    "number": "06",
+    "number": "07",
     "badge": null,
     "title": "Ship Type & Course Prediction (AIS)",
     "description": "A PySpark pipeline predicting vessel type and course-over-ground from 358K+ maritime AIS records: large-scale feature engineering and classification on distributed data.",
