@@ -38,4 +38,17 @@ export const projectStories = {
     decisions: 'Give each of five agents a distinct responsibility, from ingestion to strategic advice. Surface findings in a dashboard with report export.',
     limits: 'Work in progress. The repository documents six sample transcripts; quantitative performance claims need a defined evaluation dataset and human-review methodology.',
   },
+  'synth-aug-bench': {
+    short: 'SynthAug', filter: 'Computer vision', accent: '#7cc6b4',
+    question: 'When do generated images actually help?',
+    summary: 'A controlled benchmark of diffusion- and GAN-generated training data for few-shot image classification.',
+    stages: [
+      { name: 'Generate', tool: 'Stable Diffusion / LoRA', text: 'Produce class-conditioned training images with Stable Diffusion, LoRA fine-tuning, img2img, and a GAN baseline.' },
+      { name: 'Control', tool: 'Fixed recipe', text: 'Hold the training budget fixed and change one factor at a time against a real-only control, with paired seeds for every run.' },
+      { name: 'Measure', tool: 'ViT / CIFAR-100', text: 'Score accuracy against six standard augmentations and count a gain only when every seed agrees.' },
+    ],
+    challenge: 'Text-to-image models make labeled images almost free, but earlier studies compare against different baselines and mix pretrained and scratch models, so it is unclear when generated images actually help.',
+    decisions: 'One fixed recipe; every condition changes one thing versus a real-only control; equal training steps; gains counted only when all seeds agree; the test set is scored once, after the protocol was frozen.',
+    limits: 'One dataset per domain; 3 to 5 seeds resolve only effects larger than the seed-to-seed spread; the LoRA follow-up was chosen after seeing results and is reported as a follow-up. Submitted to IJCV (Dec 2026); not yet peer reviewed.',
+  },
 };

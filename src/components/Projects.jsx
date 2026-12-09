@@ -5,13 +5,15 @@ import { projectStories } from '../data/projectStories';
 import ProjectEvidence, { EvidenceSummary } from './ProjectEvidence';
 import ProjectArtwork from './ProjectArtwork';
 import FifaProject from './FifaProject';
-const filters = ['All work', 'Data systems', 'Applied ML', 'GenAI', 'Sports forecasting'];
+import SynthAugProject from './SynthAugProject';
+const filters = ['All work', 'Data systems', 'Applied ML', 'GenAI', 'Computer vision', 'Sports forecasting'];
 const category = project => project.id === 'fifa-wc2026-predictor' ? 'Sports forecasting' : projectStories[project.id].filter;
 function ProjectLinks({ project }) {
   return <div className="project-links">{project.links.github && <a href={project.links.github} target="_blank" rel="noopener noreferrer">View code ↗</a>}{project.links.demo && <a className="demo-link" href={project.links.demo} target={project.links.demo.startsWith('#') ? undefined : '_blank'} rel={project.links.demo.startsWith('#') ? undefined : 'noopener noreferrer'}>Try demo ↗</a>}</div>;
 }
 function ProjectCard({ project }) {
   if (project.id === 'fifa-wc2026-predictor') return <FifaProject project={project}/>;
+  if (project.id === 'synth-aug-bench') return <SynthAugProject project={project}/>;
   const story = projectStories[project.id];
   return <article id={`project-${project.id}`} className="project-panel" style={{ '--project-accent': story.accent }} aria-labelledby={`${project.id}-title`}>
     <ProjectArtwork project={project}/>
@@ -22,7 +24,7 @@ function ProjectCard({ project }) {
 }
 export default function Projects() {
   const [filter, setFilter] = useState('All work');
-  const selected = projects.slice(0, 4);
+  const selected = projects.slice(0, 5);
   useEffect(() => {
     const revealTarget = id => {
       if (id.startsWith('project-')) {
@@ -41,7 +43,7 @@ export default function Projects() {
   }, []);
   // Cards remain mounted so direct project links and expanded case studies survive filtering.
   return <section id="projects" className="selected-work"><div className="section-shell">
-    <div className="section-heading"><div><p className="eyebrow">01 / The work archive</p><h2>Ideas, put<br/><span>to the test.</span></h2></div><p>Four explorations at the intersection of data, models, and useful systems. Step inside the work, then inspect the evidence.</p></div>
+    <div className="section-heading"><div><p className="eyebrow">01 / The work archive</p><h2>Ideas, put<br/><span>to the test.</span></h2></div><p>Five explorations at the intersection of data, models, and useful systems. Step inside the work, then inspect the evidence.</p></div>
     <div className="project-toolbar"><div className="work-filters" role="group" aria-label="Filter featured projects">{filters.map(item => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div><span className="result-count" aria-live="polite">{String(selected.filter(project => filter === 'All work' || category(project) === filter).length).padStart(2, '0')} featured {filter === 'All work' ? 'projects' : 'project'}</span></div>
     <div className="featured-projects">{selected.map(project => <div key={project.id} hidden={filter !== 'All work' && category(project) !== filter}><ProjectCard project={project} /></div>)}</div>
     {filter !== 'All work' && <button className="reset-filter" type="button" onClick={() => setFilter('All work')}>Show all featured projects →</button>}

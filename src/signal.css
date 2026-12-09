@@ -279,6 +279,19 @@ html[data-motion=running] .observatory-hero .signal-editorial { animation: obser
 .fifa-bar-rail i { display: block; height: 100%; background: #77717f; border-radius: inherit; }.fifa-model-bar i { background: #b2a4ff; }
 .fifa-report-link { display: inline-block; margin-top: 20px; color: #b2a4ff; font-size: 12px; text-decoration: underline; text-underline-offset: 5px; }
 .fifa-cutoff { color: #bdb4c8; font-size: 12px; margin-top: 20px; line-height: 1.7; }
+.cover-synth-aug-bench { background: #dde8e3; color: #49605a; }
+.synth-authors { color: #bdb4c8; font-size: 12px; margin-top: 18px; line-height: 1.7; }
+.synth-results { padding: 28px 0 10px; }
+.synth-results .graphic-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font: 10px ui-monospace,monospace; color: #bcb3c9; }
+.synth-result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 22px; }
+.synth-result-grid div { padding: 18px 14px; border: 1px solid #ffffff18; border-radius: 14px; background: #ffffff04; }
+.synth-result-grid dt { font: 10px ui-monospace,monospace; color: #a69dad; text-transform: uppercase; letter-spacing: .06em; }
+.synth-result-grid dd { margin: 12px 0 0; font-size: 26px; font-weight: 500; color: #eeede8; letter-spacing: -.02em; }
+.synth-result-notes { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.synth-result-notes li { font-size: 12px; line-height: 1.7; color: #bcb3c9; }
+.synth-result-notes strong { color: #eeede8; font-weight: 600; }
+.synth-report-link { display: inline-block; margin-top: 6px; color: #7cc6b4; font-size: 12px; text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 760px) { .synth-result-grid { grid-template-columns: 1fr; gap: 10px; } }
 @media (min-width:761px) and (max-width:1100px) { .index-studies { grid-template-columns: repeat(2,1fr); }.index-study:nth-child(3) { border-left: 0; }.index-study:nth-child(n+3) { border-top: 1px solid #eeede825; } }
 @media (max-width:760px) { .index-studies { grid-template-columns: 1fr; }.fifa-backtest-grid { gap: 12px; }.fifa-backtest { padding: 18px 12px; }.fifa-backtest h4 { font-size: 27px; flex-direction: column; align-items: flex-start; }.fifa-score-row { font-size: 10px; }.fifa-backtests .graphic-heading { font-size: 9px; } }
 @media (prefers-reduced-motion:reduce) { .fifa-ball-sculpture,.fifa-orbit { animation: none; } }
