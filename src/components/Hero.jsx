@@ -7,7 +7,7 @@ const formations = [
   { name: 'Network', caption: 'Every connection changes the whole.', word: '03 / Neural constellation' },
 ];
 function HeroPoster({ formation, energy }) {
-  return <svg style={{ '--poster-duration': `${14 - energy * 10}s` }} className="hero-poster" viewBox="0 0 600 500" role="img" aria-label={`${formations[formation].name} sculpture illustration. Interactive 3D is optional.`}>
+  return <svg style={{ '--poster-duration': `${14 - energy * 10}s` }} className="hero-poster" viewBox="0 0 600 500" role="img" aria-label={`${formations[formation].name} sculpture illustration.`}>
     <defs><linearGradient id="poster-metal" x1="0" y1="0" x2="1" y2=".6"><stop stopColor="#fff"/><stop offset=".3" stopColor="#dddce3"/><stop offset=".55" stopColor="#66616f"/><stop offset=".75" stopColor="#fff"/><stop offset="1" stopColor="#a6a0b1"/></linearGradient><linearGradient id="poster-violet"><stop stopColor="#ded4f2"/><stop offset=".55" stopColor="#8b72b3"/><stop offset="1" stopColor="#51445f"/></linearGradient><radialGradient id="poster-core"><stop stopColor="#67606f"/><stop offset="1" stopColor="#25212d"/></radialGradient></defs>
     <g fill="none" stroke="#695186" strokeOpacity=".2"><ellipse cx="300" cy="437" rx="196" ry="30"/><ellipse cx="300" cy="437" rx="209" ry="35"/></g>
     <g transform="translate(0 -12)"><g className="poster-sculpture">
@@ -19,7 +19,6 @@ function HeroPoster({ formation, energy }) {
   </svg>;
 }
 export default function Hero() {
-  const [interactive, setInteractive] = useState(true);
   const [formation, setFormation] = useState(0);
   const [energy, setEnergy] = useState(.4);
   const [burst, setBurst] = useState(0);
@@ -35,15 +34,15 @@ export default function Hero() {
       </div>
       <div className="signal-artwork">
         <div className="artwork-coordinate"><span>THE SIGNAL OBSERVATORY</span><span>INTERACTIVE STUDY / 2026</span></div>
-        <div className="signal-render"><HeroPoster formation={formation} energy={energy}/>{interactive && <Suspense fallback={null}><HeroBackground formation={formation} energy={energy} burst={burst}/></Suspense>}<span className="observatory-axis axis-north" aria-hidden="true">N / 00</span><span className="observatory-axis axis-south" aria-hidden="true">S / 180</span></div>
-        <div className="artwork-caption"><span className="field-marker" aria-hidden="true">◉</span><span>{formations[formation].word}</span><button className="sculpture-mode" type="button" aria-pressed={interactive} onClick={() => setInteractive(!interactive)}>{interactive ? 'Use lightweight view' : 'Enable interactive 3D'}</button></div>
+        <div className="signal-render"><Suspense fallback={<HeroPoster formation={formation} energy={energy}/>}><HeroBackground formation={formation} energy={energy} burst={burst}/></Suspense><span className="observatory-axis axis-north" aria-hidden="true">N / 00</span><span className="observatory-axis axis-south" aria-hidden="true">S / 180</span></div>
+        <div className="artwork-caption"><span className="field-marker" aria-hidden="true">◉</span><span>{formations[formation].word}</span></div>
       </div>
     </div>
     <div className="field-console">
       <div className="console-label"><span className="console-beacon"/>Change the perspective<small>Three studies of connection</small></div>
       <div className="formation-controls" role="group" aria-label="Choose sculpture formation">{formations.map((item,i)=><button key={item.name} type="button" aria-label={item.name} aria-pressed={formation===i} onClick={()=>setFormation(i)}><span>0{i+1}</span>{item.name}</button>)}</div>
       <label className="energy-control">Motion <input aria-label="Energy" type="range" min="0" max="1" step=".05" value={energy} onChange={event=>setEnergy(Number(event.target.value))}/><output>{Math.round(energy*100)}%</output></label>
-      <button className="disturb-button" type="button" onClick={()=>{setInteractive(true);setBurst(burst+1);}}>{interactive ? 'Expand the system' : 'Explore in 3D'} <span aria-hidden="true">↗</span></button>
+      <button className="disturb-button" type="button" onClick={()=>setBurst(burst+1)}>Expand the system <span aria-hidden="true">↗</span></button>
     </div>
     <div className="signal-footnote"><p aria-live="polite">{formations[formation].caption}</p><span>Original generative sculpture / conceptual artwork</span><a href="#projects">Discover the work ↓</a></div>
   </section>;

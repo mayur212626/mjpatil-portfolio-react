@@ -40,7 +40,7 @@ function SynthArtwork() {
 
 function SynthEvidence() {
   return <div className="project-visual synth-evidence">
-    <div className="visual-topline"><span className="visual-window-dots" aria-hidden="true"><i/><i/><i/></span><span>SYNTHAUG / RESULTS LAB</span><span className="visual-index">05</span></div>
+    <div className="visual-topline"><span className="visual-window-dots" aria-hidden="true"><i/><i/><i/></span><span>SYNTHAUG / RESULTS LAB</span><span className="visual-index">01</span></div>
     <div className="synth-results">
       <div className="graphic-heading"><span>PAPER RESULTS</span><span>Measured in the submitted paper</span></div>
       <dl className="synth-result-grid">{results.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
@@ -62,8 +62,8 @@ export default function SynthAugProject({ project }) {
     event.currentTarget.style.setProperty('--art-y', `${((event.clientY - r.top) / r.height - .5) * -9}deg`);
   };
   return <article id="project-synth-aug-bench" className="project-panel synth-project" style={{ '--project-accent': '#7cc6b4' }} aria-labelledby="synth-project-title">
-    <header className="project-art-cover cover-synth-aug-bench" onPointerMove={move} onPointerLeave={event => { event.currentTarget.style.setProperty('--art-x', '0deg'); event.currentTarget.style.setProperty('--art-y', '0deg'); }}><div className="cover-editorial"><span className="cover-number">/ 05</span><p>Generated images.<br/><em>Under trial.</em></p><h3 id="synth-project-title">{project.title}</h3></div><div className="cover-art"><SynthArtwork/></div><div className="cover-bottom"><span>Computer vision / Generative AI</span><span>Capstone / George Washington University</span></div></header>
-    <div className="project-overview"><p className="eyebrow"><span>05</span> / Behind the experiment</p><p className="project-summary">{project.description}</p><ul className="tech-tags" aria-label="Technologies">{project.techTags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+    <header className="project-art-cover cover-synth-aug-bench" onPointerMove={move} onPointerLeave={event => { event.currentTarget.style.setProperty('--art-x', '0deg'); event.currentTarget.style.setProperty('--art-y', '0deg'); }}><div className="cover-editorial"><span className="cover-number">/ 01</span><p>Generated images.<br/><em>Under trial.</em></p><h3 id="synth-project-title">{project.title}</h3></div><div className="cover-art"><SynthArtwork/></div><div className="cover-bottom"><span>Computer vision / Generative AI</span><span>Capstone / George Washington University</span></div></header>
+    <div className="project-overview"><p className="eyebrow"><span>01</span> / Behind the experiment</p><p className="project-summary">{project.description}</p><ul className="tech-tags" aria-label="Technologies">{project.techTags.map(tag => <li key={tag}>{tag}</li>)}</ul>
       <div className="evidence-summary"><p className="verification-label"><span/>Paper results</p><dl className="evidence-metrics"><div><dt>Training runs</dt><dd>2,968</dd></div><div><dt>Pretrained gain</dt><dd>+14.2 pts</dd></div></dl><p>ViT-B/16 from ImageNet weights, 5 real images per class, over six standard augmentations with paired seeds. Full numbers in the Results Lab.</p><a href={repository} target="_blank" rel="noopener noreferrer">View source results ↗</a></div>
       <p className="synth-authors">With Manoj Kodihalli Venkatesh · advised by Dr. Amir Jafari.</p><div className="project-links"><a href={project.links.github} target="_blank" rel="noopener noreferrer">View code ↗</a><a className="demo-link" href="https://lnkd.in/p/eRF9eKGr" target="_blank" rel="noopener noreferrer">Watch the 1-minute video ↗</a></div>
     </div>

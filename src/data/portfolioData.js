@@ -262,8 +262,27 @@ export const softSkillsList = [
 
 export const projects = [
   {
-    "id": "anomaly-detection",
+    "id": "synth-aug-bench",
     "number": "01",
+    "badge": "🚀 Flagship capstone",
+    "title": "SynthAug-Bench: When Do Diffusion-Generated Images Help Few-Shot Image Classifiers?",
+    "description": "Test whether images from Stable Diffusion, LoRA, img2img and a GAN help classifiers trained on only a few real photos per class, measured against six standard augmentations with the same training budget and paired seeds for every run.",
+    "techTags": [
+      "PyTorch",
+      "Stable Diffusion",
+      "LoRA",
+      "AWS"
+    ],
+    "links": {
+      "github": "https://github.com/mayur212626/fall-2026-group7",
+      "demo": null
+    },
+    "isFlagship": true,
+    "category": "Computer vision / Generative AI"
+  },
+  {
+    "id": "anomaly-detection",
+    "number": "02",
     "badge": "🚀 Flagship Project",
     "title": "Large-Scale Log Anomaly Detection",
     "description": "Detect unusual HTTP traffic with behavioral features, an anomaly-detection ensemble, and drift monitoring. A separate FastAPI service serves Isolation Forest scores.",
@@ -290,7 +309,7 @@ export const projects = [
   },
   {
     "id": "clinical-lab-predictor",
-    "number": "02",
+    "number": "03",
     "badge": null,
     "title": "Clinical Lab Abnormality Predictor",
     "description": "Explore diabetes-risk modeling with data curation, Random Forest and PyTorch models, age-group fairness audits, and an explainable API.",
@@ -317,7 +336,7 @@ export const projects = [
   },
   {
     "id": "signal-ai",
-    "number": "03",
+    "number": "04",
     "badge": null,
     "title": "SIGNAL: Sales Intelligence Layer",
     "description": "Turn B2B sales-call transcripts into themes, sentiment patterns, and prioritized recommendations through a sequential five-agent workflow.",
@@ -344,7 +363,7 @@ export const projects = [
   },
   {
     "id": "fifa-wc2026-predictor",
-    "number": "04",
+    "number": "05",
     "badge": null,
     "title": "World Cup Forecasting & Simulation",
     "description": "Model international football results with Dixon-Coles, simulate tournament progression with Monte Carlo, and explore Bayesian uncertainty. A Streamlit dashboard presents forecasts, backtests, and the final tournament story.",
@@ -359,25 +378,6 @@ export const projects = [
       "demo": "https://wc2026-title-race.onrender.com"
     },
     "isFlagship": false
-  },
-  {
-    "id": "synth-aug-bench",
-    "number": "05",
-    "badge": null,
-    "title": "SynthAug-Bench: When Do Diffusion-Generated Images Help Few-Shot Image Classifiers?",
-    "description": "Test whether images from Stable Diffusion, LoRA, img2img and a GAN help classifiers trained on only a few real photos per class, measured against six standard augmentations with the same training budget and paired seeds for every run.",
-    "techTags": [
-      "PyTorch",
-      "Stable Diffusion",
-      "LoRA",
-      "AWS"
-    ],
-    "links": {
-      "github": "https://github.com/mayur212626/fall-2026-group7",
-      "demo": null
-    },
-    "isFlagship": false,
-    "category": "Computer vision / Generative AI"
   },
   {
     "id": "stock-lstm",

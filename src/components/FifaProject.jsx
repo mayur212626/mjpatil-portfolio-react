@@ -37,7 +37,7 @@ function ForecastEvidence() {
   const [view, setView] = useState('Backtests');
   const dialog = useRef(null);
   return <div className="project-visual fifa-evidence">
-    <div className="visual-topline"><span className="visual-window-dots" aria-hidden="true"><i/><i/><i/></span><span>WORLD CUP / MODEL LAB</span><span className="visual-index">04</span></div>
+    <div className="visual-topline"><span className="visual-window-dots" aria-hidden="true"><i/><i/><i/></span><span>WORLD CUP / MODEL LAB</span><span className="visual-index">05</span></div>
     <div className="evidence-tabs" role="group" aria-label="FIFA project evidence">{['Backtests', 'Dashboard'].map(label=><button type="button" key={label} aria-pressed={view===label} onClick={()=>setView(label)}>{label}</button>)}</div>
     {view === 'Backtests' ? <div className="fifa-backtests">
       <div className="graphic-heading"><span>REPOSITORY BACKTESTS</span><span>Brier score / lower is better</span></div>
@@ -56,8 +56,8 @@ export default function FifaProject({ project }) {
     event.currentTarget.style.setProperty('--art-y',`${((event.clientY-r.top)/r.height-.5)*-9}deg`);
   };
   return <article id="project-fifa-wc2026-predictor" className="project-panel fifa-project" style={{'--project-accent':'#b2a4ff'}} aria-labelledby="fifa-project-title">
-    <header className="project-art-cover cover-fifa" onPointerMove={move} onPointerLeave={event=>{event.currentTarget.style.setProperty('--art-x','0deg');event.currentTarget.style.setProperty('--art-y','0deg');}}><div className="cover-editorial"><span className="cover-number">/ 04</span><p>The field.<br/><em>In probability.</em></p><h3 id="fifa-project-title">{project.title}</h3></div><div className="cover-art"><FootballArtwork/></div><div className="cover-bottom"><span>Sports forecasting / Statistical modeling</span><span>Original conceptual artwork</span></div></header>
-    <div className="project-overview"><p className="eyebrow"><span>04</span> / Behind the forecast</p><p className="project-summary">{project.description}</p><ul className="tech-tags" aria-label="Technologies">{project.techTags.map(tag=><li key={tag}>{tag}</li>)}</ul>
+    <header className="project-art-cover cover-fifa" onPointerMove={move} onPointerLeave={event=>{event.currentTarget.style.setProperty('--art-x','0deg');event.currentTarget.style.setProperty('--art-y','0deg');}}><div className="cover-editorial"><span className="cover-number">/ 05</span><p>The field.<br/><em>In probability.</em></p><h3 id="fifa-project-title">{project.title}</h3></div><div className="cover-art"><FootballArtwork/></div><div className="cover-bottom"><span>Sports forecasting / Statistical modeling</span><span>Original conceptual artwork</span></div></header>
+    <div className="project-overview"><p className="eyebrow"><span>05</span> / Behind the forecast</p><p className="project-summary">{project.description}</p><ul className="tech-tags" aria-label="Technologies">{project.techTags.map(tag=><li key={tag}>{tag}</li>)}</ul>
       <div className="evidence-summary"><p className="verification-label"><span/>Repository backtests</p><dl className="evidence-metrics"><div><dt>2018 Brier score</dt><dd>0.566</dd></div><div><dt>2022 Brier score</dt><dd>0.614</dd></div></dl><p>64 matches in each report. Lower is better; compare against historical and uniform baselines in the Model Lab.</p><a href={report} target="_blank" rel="noopener noreferrer">View source results ↗</a></div>
       <p className="fifa-cutoff">Forecast frozen June 12, 2026, after opening day.</p><div className="project-links"><a href={project.links.github} target="_blank" rel="noopener noreferrer">View code ↗</a><a className="demo-link" href={project.links.demo} target="_blank" rel="noopener noreferrer">Open dashboard ↗</a></div>
     </div>

@@ -1,9 +1,9 @@
 const studies = [
-  { id: 'anomaly-detection', number: '01', title: 'Find the unusual.', category: 'Log anomaly detection', evidence: 'Inspect a captured API response', symbol: '◌' },
-  { id: 'clinical-lab-predictor', number: '02', title: 'Question the prediction.', category: 'Clinical ML research', evidence: 'Explore a reproduced evaluation', symbol: '⊕' },
-  { id: 'signal-ai', number: '03', title: 'Connect the conversation.', category: 'Multi-agent language models', evidence: 'Follow the five-agent workflow', symbol: '✳' },
-  { id: 'fifa-wc2026-predictor', number: '04', title: 'Forecast the field.', category: 'Sports forecasting', evidence: 'Compare historical backtests', symbol: '⊗' },
-  { id: 'synth-aug-bench', number: '05', title: 'Test the shortcut.', category: 'Generative data for vision', evidence: 'Compare generated vs real training data', symbol: '◇' },
+  { id: 'synth-aug-bench', number: '01', title: 'Test the shortcut.', category: 'Generative data for vision', evidence: 'Compare generated vs real training data', symbol: '◇' },
+  { id: 'anomaly-detection', number: '02', title: 'Find the unusual.', category: 'Log anomaly detection', evidence: 'Inspect a captured API response', symbol: '◌' },
+  { id: 'clinical-lab-predictor', number: '03', title: 'Question the prediction.', category: 'Clinical ML research', evidence: 'Explore a reproduced evaluation', symbol: '⊕' },
+  { id: 'signal-ai', number: '04', title: 'Connect the conversation.', category: 'Multi-agent language models', evidence: 'Follow the five-agent workflow', symbol: '✳' },
+  { id: 'fifa-wc2026-predictor', number: '05', title: 'Forecast the field.', category: 'Sports forecasting', evidence: 'Compare historical backtests', symbol: '⊗' },
 ];
 export default function SignalTransition() {
   return <section className="signal-transition observatory-index" aria-label="Selected work index">
